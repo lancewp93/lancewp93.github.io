@@ -156,18 +156,48 @@
 
         .artifact-layout {
             display: grid;
-            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-            gap: 1.25rem;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.85rem;
             margin-top: 1.25rem;
         }
 
-        .artifact-links,
-        .artifact-block,
         .outcome-alignment {
             border: 1px solid var(--line);
             border-radius: 0.65rem;
             background: #fbfcfe;
             padding: 1rem;
+        }
+
+        .artifact-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.3rem 1rem;
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--accent);
+            border-radius: 0.5rem;
+            background: var(--tint);
+            padding: 0.7rem 1rem;
+        }
+
+        .artifact-links h3 {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .artifact-links p {
+            margin: 0;
+        }
+
+        .artifact-links a {
+            font-weight: 700;
+        }
+
+        .artifact-block {
+            border: 1px solid var(--line);
+            border-radius: 0.65rem;
+            background: #fbfcfe;
+            padding: 1.1rem;
         }
 
         .category {
@@ -182,22 +212,27 @@
             margin-top: 0.25rem;
         }
 
-        .artifact-links h3,
         .artifact-block h3,
         .outcome-alignment h3 {
             margin: 0 0 0.55rem;
             font-size: 1.08rem;
         }
 
-        .artifact-links ul,
         .artifact-block ul {
-            margin: 0.45rem 0 0;
-            padding-left: 1.25rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+            gap: 0.75rem;
+            margin: 0.75rem 0 0;
+            padding: 0;
+            list-style: none;
         }
 
-        .artifact-links li,
         .artifact-block li {
-            margin: 0.3rem 0;
+            margin: 0;
+            border-left: 3px solid var(--accent);
+            border-radius: 0.35rem;
+            background: #ffffff;
+            padding: 0.8rem;
         }
 
         .artifact-reflection {
@@ -239,26 +274,6 @@
             border: 0;
         }
 
-        .outcomes {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-            gap: 0.85rem;
-            margin-top: 1.2rem;
-        }
-
-        .outcome {
-            border: 1px solid var(--line);
-            border-radius: 0.6rem;
-            background: #fbfcfe;
-            padding: 1rem;
-        }
-
-        .outcome strong {
-            display: block;
-            margin-bottom: 0.3rem;
-            color: var(--accent-dark);
-        }
-
         .site-footer {
             background: #10243a;
             color: #e2edf7;
@@ -281,9 +296,6 @@
                 gap: 0.5rem 1rem;
             }
 
-            .artifact-layout {
-                grid-template-columns: 1fr;
-            }
         }
     </style>
 </head>
@@ -300,7 +312,6 @@
                     <li><a href="#software-engineering">Software Engineering</a></li>
                     <li><a href="#algorithms">Algorithms</a></li>
                     <li><a href="#databases">Databases</a></li>
-                    <li><a href="#outcomes">Course Outcomes</a></li>
                 </ul>
             </nav>
         </div>
@@ -341,35 +352,35 @@
             <p class="eyebrow">Artifact 1 · Software Design and Engineering</p>
             <h2 id="travlr-heading">Travlr: Authentication and Input Validation</h2>
             <p class="lead">Travlr is a travel application with backend user-account management, authentication, and input validation. I focused on its authentication components, which manage passwords, password hashing, and JSON Web Token (JWT) generation.</p>
+            <p>I originally developed this project for coursework at Southern New Hampshire University. I selected the authentication and validation components because authentication is critical in applications that manage user accounts and personal information. The code review showed that the features worked, but also exposed opportunities to improve password security, configuration management, documentation, and defensive programming.</p>
             <div class="artifact-layout">
                 <aside class="artifact-links" aria-label="Travlr project links">
-                    <h3>Project and source code</h3>
-                    <p><a href="https://github.com/lancewp93/cs465-fullstack" target="_blank" rel="noopener noreferrer">View the CS 465 Full Stack Development project on GitHub</a></p>
-                    <ul>
-                        <li>Original: <a href="code/swe/code/user.js">user.js</a> and <a href="code/swe/code/validation.js">validation.js</a></li>
-                        <li>Enhanced: <a href="code/swe/code/enhanced_user.js">enhanced_user.js</a> and <a href="code/swe/code/enhanced_validation.js">enhanced_validation.js</a></li>
-                    </ul>
+                    <h3>Project repository</h3>
+                    <p><a href="https://github.com/lancewp93/cs465-fullstack" target="_blank" rel="noopener noreferrer">CS 465 Full Stack Development on GitHub</a></p>
                 </aside>
                 <div class="artifact-block">
-                    <h3>What changed</h3>
+                    <h3>Enhancements</h3>
                     <ul>
-                        <li>Moved password-hashing settings into <code>authConfig.js</code>, increasing PBKDF2 iterations from 1,000 to 100,000 and naming the security parameters.</li>
-                        <li>Moved JWT expiration out of the user model and into <code>JWT_EXPIRY</code>, configurable by environment with a one-hour default.</li>
-                        <li>Documented <code>generateJWT</code> with JSDoc covering its purpose, payload, expiration behavior, and possible errors.</li>
-                        <li>Expanded password validation from a six-character minimum to at least 12 characters with uppercase and lowercase letters, numbers, and special characters; added checks for commonly used weak passwords and a reusable <code>validatePasswordStrength()</code> helper.</li>
+                        <li><strong>Password hashing and configuration:</strong> The original code used a hardcoded PBKDF2 iteration count of 1,000. I created <code>authConfig.js</code>, moved hashing settings into named constants, and raised the iteration count to 100,000. Centralization makes security settings easier to maintain; the increased work factor makes brute-force attempts against stolen hashes more computationally expensive.</li>
+                        <li><strong>JWT expiration:</strong> The token lifetime was hardcoded in the user model. I moved it to the <code>JWT_EXPIRY</code> environment variable with a one-hour default, allowing different deployment policies without source-code changes and separating configuration from application logic.</li>
+                        <li><strong>Documentation:</strong> I added JSDoc to <code>generateJWT</code> to explain its purpose, signed token payload, expiration behavior, and possible errors. This helps developers understand and troubleshoot security-sensitive code without relying on the original author's knowledge.</li>
+                        <li><strong>Password validation:</strong> The original rule accepted passwords as short as six characters. I changed it to require at least 12 characters, including uppercase and lowercase letters, numbers, and special characters. I also added checks for commonly used weak passwords and organized the checks in a reusable <code>validatePasswordStrength()</code> helper.</li>
                     </ul>
                 </div>
             </div>
             <div class="artifact-reflection">
-                <h3>Reflection</h3>
-                <p>Reviewing the code beyond whether it worked helped me recognize security and maintainability weaknesses that could otherwise go unnoticed. Increasing the PBKDF2 work factor clarified how hashing cost helps resist brute-force attempts, while moving token expiration into configuration separated deployment policy from application logic. Centralized settings and JSDoc also make the implementation easier for another developer to maintain.</p>
-                <p>A key challenge was strengthening hashing without breaking authentication for existing users. I retained the existing salt and stored-hash format, then tested password hashing and verification, strong and weak password cases, JWT generation, and expiration configuration. This process reinforced the importance of testing compatibility alongside new behavior.</p>
+                <h3>Reflection on the enhancement process</h3>
+                <p>One of the most important things I learned was to evaluate existing code beyond whether it works as intended. Before the code review, I focused mainly on whether authentication performed its tasks. Looking at it from security and maintainability perspectives helped me identify weaknesses that could otherwise go unnoticed.</p>
+                <p>Increasing the PBKDF2 iteration count helped me understand how computational cost contributes to protecting stored passwords against brute-force attacks. I also learned more about JWT expiration and why authentication policies should be configurable rather than embedded directly in application logic. These are not just implementation details: they affect how the application can be deployed and how it responds to potential threats.</p>
+                <p>Centralizing the security-related constants made them easier to find and update. Adding JSDoc to <code>generateJWT</code> reinforced that documentation is an important part of professional development, especially for security-sensitive behavior that another developer may need to maintain or troubleshoot.</p>
+                <p>A key challenge was making the hashing changes without disrupting existing authentication. I retained the existing salt and stored password-hash format so existing hashes could still be verified without requiring a database migration. This taught me to account for compatibility and data already in use when improving an implementation—not only how the new code behaves for new users.</p>
+                <p>To verify the enhancement, I performed syntax validation, tested the password validator with both weak and strong passwords, verified password hashing and verification, and checked JWT generation and expiration configuration. These checks helped confirm that the changes behaved as intended rather than simply appearing correct in the source code.</p>
             </div>
             <aside class="outcome-alignment" aria-label="Travlr course outcome alignment">
-                <h3>Course outcomes demonstrated</h3>
-                <p><strong>Outcome 4 — Apply computing practices to deliver value:</strong> Improved maintainability and authentication behavior using centralized configuration, documentation, and defensive validation.</p>
-                <p><strong>Outcome 5 — Develop a security mindset:</strong> Identified risks in weak password requirements and low-cost password hashing, then strengthened password handling and validation.</p>
-                <p><strong>Outcome 2 — Communicate professionally:</strong> JSDoc clarifies the token-generation behavior and possible errors for future maintainers.</p>
+                <h3>Course outcome alignment</h3>
+                <p><strong>Outcome 4 — “Use well-founded and innovative techniques, skills, and tools in computing practices” to implement solutions that deliver value:</strong> This artifact applies established secure-development practices to a real backend authentication feature. Centralizing hashing parameters, making JWT lifetime configurable, and extracting password checks into a helper improve both the implementation and its maintainability. Retaining the salt and stored-hash format also shows attention to the practical trade-off between strengthening password protection and keeping existing users able to authenticate.</p>
+                <p><strong>Outcome 5 — “Develop a security mindset” that anticipates adversarial exploits and mitigates design flaws:</strong> I considered how an attacker might exploit easily guessed passwords or low-cost password hashes. The stronger password policy, checks for common weak passwords, and increased PBKDF2 work factor address those risks and help protect stored credentials. This is the artifact’s strongest security-outcome evidence; it focuses on password handling rather than broader application security.</p>
+                <p><strong>Outcome 2 — “Design, develop, and deliver professional-quality” communication (supporting evidence):</strong> JSDoc communicates how <code>generateJWT</code> works, what its payload contains, how expiration is applied, and what errors may occur. This documentation is technically focused on developer maintainers, helping them understand and troubleshoot security-sensitive functionality.</p>
             </aside>
         </section>
 
@@ -377,35 +388,37 @@
             <p class="eyebrow">Artifact 2 · Algorithms and Data Structures</p>
             <h2 id="target-practice-heading">Target Practice: Pygame Game</h2>
             <p class="lead">Target Practice is a Python game built with Pygame. It manages player and target movement, bullets, collision detection, events, and progress. I enhanced <code>functions.py</code>, where much of the gameplay behavior and interaction among game objects is organized.</p>
+            <p>The game's player, targets, bullets, statistics, settings, screen, and user input interact throughout gameplay. My initial review found that several functions took many parameters, some logic took extra effort to interpret, and the functions did not use type annotations to explain their inputs and outputs. I chose this artifact to demonstrate how object-oriented design and clear implementation practices can improve an already functional program without adding unnecessary complexity or changing gameplay.</p>
             <div class="artifact-layout">
                 <aside class="artifact-links" aria-label="Target Practice project links">
-                    <h3>Project and source code</h3>
-                    <p><a href="https://github.com/lancewp93/Target-Practice" target="_blank" rel="noopener noreferrer">View the Target Practice project on GitHub</a></p>
-                    <ul>
-                        <li>Original: <a href="code/algo/code/functions.py">functions.py</a> and <a href="code/algo/code/target_practice.py">target_practice.py</a></li>
-                        <li>Enhanced: <a href="code/algo/code/enhanced_functions.py">enhanced_functions.py</a> and <a href="code/algo/code/enhanced_target_practice.py">enhanced_target_practice.py</a></li>
-                    </ul>
+                    <h3>Project repository</h3>
+                    <p><a href="https://github.com/lancewp93/Target-Practice" target="_blank" rel="noopener noreferrer">Target Practice on GitHub</a></p>
                 </aside>
                 <div class="artifact-block">
-                    <h3>What changed</h3>
+                    <h3>Enhancements</h3>
                     <ul>
-                        <li>Added a <code>GameManager</code> class to group related game objects and state, replacing calls that passed as many as seven to nine parameters.</li>
-                        <li>Replaced indirect random list indexing with <code>random.choice()</code> to make direction selection immediately clear.</li>
-                        <li>Moved repeated cursor visibility behavior into the reusable <code>set_mouse_visibility()</code> helper.</li>
-                        <li>Added parameter and return type annotations, using <code>TYPE_CHECKING</code> and forward references to avoid unnecessary circular imports.</li>
+                        <li><strong>Organizing related state:</strong> Several original functions required seven to nine arguments to access the settings, screen, player, targets, bullets, statistics, and other objects. I created <code>GameManager</code> to consolidate core objects and state, then refactored affected functions to receive one manager instance. This simplified function signatures and clarified how the related components are accessed.</li>
+                        <li><strong>Making logic clearer:</strong> The original target-direction expression combined list indexing with <code>random.randrange()</code> to choose negative one or positive one. Replacing it with <code>random.choice()</code> states the intention directly. It does not change the underlying algorithm or gameplay; it makes the choice easier to read.</li>
+                        <li><strong>Reducing duplication:</strong> Cursor visibility was controlled in three places—hidden when the game started or resumed and shown when it ended. I created <code>set_mouse_visibility()</code> and updated those functions to use it, so future changes can be made consistently in one place.</li>
+                        <li><strong>Adding type information:</strong> I added parameter and return annotations throughout the file, including types for custom game objects and Pygame components. A <code>TYPE_CHECKING</code> guard and forward references provide type information while avoiding circular-import problems.</li>
                     </ul>
                 </div>
             </div>
             <div class="artifact-reflection">
-                <h3>Reflection</h3>
-                <p>This enhancement taught me that improving software does not always mean adding features. Organizing shared state in <code>GameManager</code> made function signatures simpler and clarified how the game components relate. Replacing the random-index expression with <code>random.choice()</code> preserved behavior while making intent easier to read. A reusable cursor helper reduced duplication, and type annotations made function expectations clearer to developers and static-analysis tools.</p>
-                <p>The main challenge was restructuring interconnected functions without changing gameplay. I reviewed how each function depended on the shared objects and updated the callers consistently. I then ran Python syntax checks on <code>functions.py</code> and <code>target_practice.py</code>. This work strengthened my object-oriented design, code organization, type-annotation, and trade-off evaluation skills.</p>
+                <h3>Reflection on the enhancement process</h3>
+                <p>This enhancement taught me that improving software does not necessarily require adding functionality. Before this project, I often thought of development mainly as implementing features and making sure an application worked. Reviewing and modifying existing code showed me how much professional development also involves improving structure so that an application remains understandable and maintainable over time.</p>
+                <p>Creating <code>GameManager</code> helped me understand how grouping related objects in a class can simplify interactions between functions. Instead of repeatedly passing the same settings, screen, player, targets, bullets, and statistics, functions can use one reference to the game's state and components. I also learned that reducing the number of parameters is not simply about making function signatures shorter; it is about organizing data and responsibilities so the code is easier to work with as a program grows.</p>
+                <p>Simplifying the random direction logic reinforced the importance of readability when choosing how to implement an algorithm. The original expression worked, but it required more thought to understand. Using <code>random.choice()</code> made the intent clear. This reminded me that programming often offers multiple ways to accomplish the same task, and the most understandable approach can be just as important as one that works.</p>
+                <p>Consolidating cursor visibility into <code>set_mouse_visibility()</code> helped me see how reusable helper functions make behavior more consistent and easier to modify. If cursor behavior changes later, it can be updated in one place. Adding type hints also showed me how code can communicate what a function expects and returns without requiring a reader to trace the entire implementation.</p>
+                <p>I learned to use forward references and <code>TYPE_CHECKING</code> to provide type information without introducing unnecessary import dependencies. The annotations also support IDE autocomplete and navigation and give static type-checking tools information that can help identify potential problems earlier.</p>
+                <p>The main challenge was improving structure without changing gameplay. Refactoring functions to use <code>GameManager</code> meant updating several connected functions and checking that they accessed the correct objects. I had to consider the main game loop and the dependencies among functions before making structural changes.</p>
+                <p>For verification, I performed Python syntax checks on both <code>functions.py</code> and <code>target_practice.py</code>. These checks confirmed that the modified files were structurally valid, but they do not guarantee that every gameplay path works correctly. Recognizing that limitation helped me distinguish syntax validation from broader behavioral testing.</p>
             </div>
             <aside class="outcome-alignment" aria-label="Target Practice course outcome alignment">
-                <h3>Course outcomes demonstrated</h3>
-                <p><strong>Outcome 3 — Design and evaluate computing solutions:</strong> Evaluated ways to organize game state and simplify logic, balancing readability and maintainability against the need to preserve gameplay.</p>
-                <p><strong>Outcome 4 — Apply computing practices to deliver value:</strong> Used object-oriented organization, reusable helpers, and type annotations to improve the existing code without unnecessary complexity.</p>
-                <p><strong>Outcome 2 — Communicate professionally:</strong> Clearer function signatures and readable logic help other developers understand how game components interact.</p>
+                <h3>Course outcome alignment</h3>
+                <p><strong>Outcome 3 — “Design and evaluate computing solutions” using appropriate algorithmic principles and computer science practices while managing trade-offs:</strong> This is the artifact’s most direct alignment. I evaluated alternative ways to organize game state, pass data between functions, and choose a random direction. <code>GameManager</code> reduces the complexity of passing seven to nine related arguments, while <code>random.choice()</code> makes the existing selection logic easier to understand. These changes prioritize organization and clarity without changing gameplay or adding unnecessary complexity; the random-choice change improves readability, not algorithmic performance.</p>
+                <p><strong>Outcome 4 — “Use well-founded and innovative techniques, skills, and tools” to implement solutions that deliver value:</strong> I applied object-oriented design to group related game objects, a reusable helper to centralize cursor behavior, and Python type annotations to make function contracts clearer. The value is improved maintainability and readability of an already working game, rather than new gameplay features.</p>
+                <p><strong>Outcome 2 — “Design, develop, and deliver professional-quality” communication (supporting evidence):</strong> Type annotations identify expected parameter and return types, and clearer function organization communicates how the player, targets, bullets, settings, and other components interact. This makes the code more accessible to developers who did not write the original implementation.</p>
             </aside>
         </section>
 
@@ -413,66 +426,40 @@
             <p class="eyebrow">Artifact 3 · Databases</p>
             <h2 id="animal-rescue-heading">Animal Rescue: MongoDB Dashboard</h2>
             <p class="lead">Animal Rescue is a Python application that stores and retrieves animal records with MongoDB. Its interactive dashboard filters and visualizes records by rescue category, including map views.</p>
+            <p>I selected this artifact because it shows how database operations fit into a larger application that retrieves, processes, filters, and presents records. My review found that database operations did not consistently handle failures, data validation varied across components, and configuration values were scattered through the application. The goal was to improve reliability and maintainability while preserving the existing features.</p>
             <div class="artifact-layout">
                 <aside class="artifact-links" aria-label="Animal Rescue project links">
-                    <h3>Project and source code</h3>
-                    <p><a href="https://github.com/lancewp93/animal_rescue" target="_blank" rel="noopener noreferrer">View the Animal Rescue project on GitHub</a></p>
-                    <ul>
-                        <li>Original: <a href="code/data/code/callbacks.py">callbacks.py</a> and <a href="code/data/code/config.py">config.py</a></li>
-                        <li>Enhanced: <a href="code/data/code/enhanced_callbacks.py">enhanced_callbacks.py</a>, <a href="code/data/code/enhanced_config.py">enhanced_config.py</a>, and <a href="code/data/code/validation.py">validation.py</a></li>
-                    </ul>
+                    <h3>Project repository</h3>
+                    <p><a href="https://github.com/lancewp93/animal_rescue" target="_blank" rel="noopener noreferrer">Animal Rescue on GitHub</a></p>
                 </aside>
                 <div class="artifact-block">
-                    <h3>What changed</h3>
+                    <h3>Enhancements</h3>
                     <ul>
-                        <li>Added five error-handling blocks around database operations in <code>callbacks.py</code> and <code>app.py</code>, so database failures can be logged and handled more gracefully.</li>
-                        <li>Added bounds checks before accessing DataFrame rows after dashboard selections change, and a default map when the expected selection is unavailable.</li>
-                        <li>Created <code>validation.py</code> with reusable checks for DataFrames, geographic coordinates, safe DataFrame access, and database records.</li>
-                        <li>Centralized rescue-category breed lists, age ranges, coordinate limits, and default map settings in <code>config.py</code>; corrected inconsistent breed names.</li>
-                        <li>Added INFO, WARNING, ERROR, and DEBUG logging for normal application activity, invalid states, failures, and troubleshooting details.</li>
+                        <li><strong>Database failure handling:</strong> I added five try-except blocks across <code>callbacks.py</code> and <code>app.py</code>. They record database errors and provide more helpful feedback instead of letting unexpected query or operation failures terminate the application. This addresses failure conditions that normal successful-query testing would miss.</li>
+                        <li><strong>Safe selection and indexing:</strong> If a user deselected a dashboard row, the code could try to access a DataFrame row that no longer existed and raise an <code>IndexError</code>. I added bounds checks in <code>callbacks.py</code> and <code>validation.py</code> before accessing values, and added a default map when the expected selection is unavailable.</li>
+                        <li><strong>Reusable data validation:</strong> I created <code>validation.py</code> with four functions: <code>validate_dataframe()</code> checks DataFrame contents; <code>validate_coordinates()</code> checks geographic coordinates; <code>safe_get_dataframe_value()</code> retrieves values safely; and <code>validate_records()</code> verifies database records. Centralizing these checks avoids inconsistent, repeated validation logic.</li>
+                        <li><strong>Centralized configuration:</strong> I moved rescue-category breed lists, age ranges, geographic limits, and default map settings into <code>config.py</code> and updated <code>queries.py</code> to use the constants. I also corrected breed-name inconsistencies, including “Chesa Bay Retr Mix” to “Chesapeake Bay Retriever Mix” and “Doberman Pinsch” to “Doberman Pinscher.”</li>
+                        <li><strong>Structured logging:</strong> I added INFO, WARNING, ERROR, and DEBUG messages across <code>app.py</code>, <code>callbacks.py</code>, and <code>validation.py</code>. INFO records normal work such as queries, dashboard updates, and map rendering; WARNING identifies missing records, invalid filters, and out-of-bounds indexes; ERROR records database failures, invalid coordinates, and unexpected exceptions; DEBUG provides processing details for troubleshooting.</li>
                     </ul>
                 </div>
             </div>
             <div class="artifact-reflection">
-                <h3>Reflection</h3>
-                <p>This project changed how I think about database development: reliable applications must handle connection failures, incomplete records, and changing user selections, not just successful queries. Reusable validation made data checks more consistent, while centralized configuration reduced duplicated values and mismatches. Logging levels also gave me a clearer way to distinguish normal activity from warnings and errors.</p>
-                <p>The challenge was preserving behavior across database queries, DataFrames, callbacks, and visualizations while adding safeguards. I checked compilation and imports, verified configuration exports and validation functions, reviewed logging and exception handling, and checked compatibility. The work developed my database integration, defensive data handling, error-handling, and troubleshooting skills.</p>
+                <h3>Reflection on the enhancement process</h3>
+                <p>One of the most important things I learned was that database development involves much more than writing queries and retrieving records. Before this enhancement, I mainly thought about connecting to a database, retrieving information, and displaying results. Reviewing this application helped me understand the importance of handling unexpected situations, validating information, and making database-driven applications reliable.</p>
+                <p>Implementing error handling was valuable because it made me consider what happens when the application cannot communicate with MongoDB. I had previously focused on whether queries worked under normal conditions. Real applications must also account for connection failures, unexpected responses, and problems outside the application's control. Exception handling taught me to design for those situations instead of assuming every database operation will succeed.</p>
+                <p>Creating <code>validation.py</code> taught me the value of separating responsibilities and reusing checks rather than repeating validation throughout the application. It also reinforced that data should be validated before processing: even when records come from a database, developers should not assume they always contain the expected values or structure.</p>
+                <p>Centralizing configuration changed how I think about hardcoded values. They can seem harmless in a small project, but maintaining breed lists, age ranges, and map settings in multiple places becomes difficult as an application grows. Moving them into <code>config.py</code> created a single location for updates and reduced the possibility of inconsistencies between components.</p>
+                <p>Adding logging also gave me a better understanding of how developers distinguish normal application activity from potential problems and errors. The different levels provide information that can help troubleshoot issues that are difficult to reproduce. I now recognize structured logging as an important part of maintaining software that depends on external services such as databases.</p>
+                <p>The main challenge was improving the application without introducing breaking changes. Database queries, DataFrame structures, callback functions, and visualizations depended on one another. I had to consider what should happen when database operations failed, when a user changed a selection, or when returned data was unexpected, while preserving the relationships among those components.</p>
+                <p>For verification, I performed Python compilation checks, confirmed dependencies and imports worked, checked that configuration constants were exported, and verified the validation functions. I also reviewed the logging and error-handling implementation and checked backward compatibility. These checks helped confirm that the enhancements were integrated without obvious structural or compatibility problems.</p>
             </div>
             <aside class="outcome-alignment" aria-label="Animal Rescue course outcome alignment">
-                <h3>Course outcomes demonstrated</h3>
-                <p><strong>Outcome 4 — Apply computing practices to deliver value:</strong> Improved database reliability and maintainability through reusable validation, centralized configuration, and structured logging.</p>
-                <p><strong>Outcome 3 — Design and evaluate computing solutions:</strong> Evaluated failure cases and changing application state, then added safeguards while preserving the dashboard's existing behavior.</p>
-                <p><strong>Outcome 5 — Develop a security mindset:</strong> Validated records, coordinates, and selected data before processing so unexpected values are less likely to cause unsafe or incorrect behavior.</p>
-                <p><strong>Outcome 2 — Communicate professionally:</strong> Structured logs and documented, reusable validation behavior make the application easier to inspect and maintain.</p>
+                <h3>Course outcome alignment</h3>
+                <p><strong>Outcome 4 — “Use well-founded and innovative techniques, skills, and tools” to implement solutions that deliver value:</strong> This is the artifact’s primary alignment. I applied database-development and software-engineering practices to improve MongoDB operations and downstream processing: exception handling for unavailable or failing operations, shared validation functions, centralized query configuration, and structured logging. Together, these changes address reliability and maintainability in a dashboard application—not only successful record retrieval.</p>
+                <p><strong>Outcome 5 — “Develop a security mindset” that anticipates exploits, mitigates design flaws, and protects data and resources (supporting evidence):</strong> This enhancement did not implement authentication or access control. Its contribution is defensive data handling: validating records and geographic coordinates and safely retrieving DataFrame values before they affect application behavior. As described in the narrative, this reduces problems caused by unexpected or improperly formatted data, while representing only part of the broader security outcome.</p>
+                <p><strong>Outcome 3 — “Design and evaluate computing solutions” using appropriate practices and managing trade-offs:</strong> I reviewed how database queries, DataFrames, callbacks, and visualizations depend on one another, then added safeguards intended to improve reliability without changing expected features. Reusable validation and centralized configuration reduce duplicated logic and inconsistency; logging provides evidence that can be used to evaluate runtime behavior and diagnose failures.</p>
+                <p><strong>Outcome 2 — “Design, develop, and deliver professional-quality” communication (supporting evidence):</strong> The narrative identifies documentation, type annotations, and structured logging as ways the application communicates its behavior. In particular, meaningful log levels help distinguish routine queries and rendering from invalid filters, missing records, and database failures, making the system easier for developers to inspect and troubleshoot.</p>
             </aside>
-        </section>
-
-        <section id="outcomes" class="panel" aria-labelledby="outcomes-heading">
-            <p class="eyebrow">Evidence across the portfolio</p>
-            <h2 id="outcomes-heading">Course Outcome Connections</h2>
-            <p>The artifacts and reflections collectively address the five CS 499 outcomes. The connections below describe how the portfolio provides evidence of progress toward each outcome.</p>
-            <div class="outcomes">
-                <div class="outcome">
-                    <strong>Collaboration and decision-making</strong>
-                    My professional experience includes collaborating with developers and considering how technical decisions support scientific research and stakeholder needs.
-                </div>
-                <div class="outcome">
-                    <strong>Professional communication</strong>
-                    Documentation, type annotations, structured logging, and these audience-focused artifact narratives help make software decisions and behavior understandable.
-                </div>
-                <div class="outcome">
-                    <strong>Computing solutions and trade-offs</strong>
-                    Target Practice demonstrates evaluating structure and clarity while preserving gameplay; Animal Rescue demonstrates improving reliability within an interconnected application.
-                </div>
-                <div class="outcome">
-                    <strong>Computing practices that deliver value</strong>
-                    The enhancements apply maintainable design, reusable validation, configuration management, database practices, and testing to improve existing applications.
-                </div>
-                <div class="outcome">
-                    <strong>Security mindset</strong>
-                    Travlr focuses on password and authentication risks; Animal Rescue demonstrates validating data and handling unexpected input and database conditions.
-                </div>
-            </div>
         </section>
     </main>
 
